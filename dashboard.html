@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #334155;
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      padding: 20px 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    nav {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+    
+    main {
+      padding: 40px 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .welcome {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .welcome h2 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #1e293b;
+      font-weight: 800;
+    }
+    
+    .welcome p {
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 0;
+    }
+    
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    
+    .card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid #f1f5f9;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      border-color: #e2e8f0;
+    }
+    
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+      filter: grayscale(0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover .card-icon {
+      transform: scale(1.1);
+      filter: grayscale(0);
+    }
+    
+    .card h3 {
+      margin: 0 0 16px 0;
+      color: #1e293b;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    
+    .card p {
+      margin: 0;
+      color: #64748b;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: white;
+      margin-top: 60px;
+      color: #64748b;
+      border-top: 1px solid #f1f5f9;
+    }
+    
+    .footer-heart {
+      color: #ef4444;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      main {
+        padding: 32px 20px;
+      }
+      
+      .welcome h2 {
+        font-size: 1.8rem;
+      }
+      
+      .card-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .card {
+        padding: 28px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header {
+        padding: 16px;
+      }
+      
+      header h1 {
+        font-size: 18px;
+      }
+      
+      nav a {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      
+      main {
+        padding: 24px 16px;
+      }
+      
+      .welcome h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Dashboard</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="gudang/index.html">Gudang</a>
+      <a href="pegawai/index.html">Pegawai</a>
+      <a href="laporan/index.html">Laporan</a>
+      <a href="setting.html">Setting</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="welcome">
+      <h2>Selamat datang di Dashboard</h2>
+      <p>Pilih menu untuk melihat data lebih detail.</p>
+    </div>
+
+    <div class="card-container">
+      <div class="card" onclick="window.location.href='gudang/index.html'">
+        <div class="card-icon">📦</div>
+        <h3>Gudang</h3>
+        <p>Status kapasitas dan stok racking untuk monitoring inventory secara real-time.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='pegawai/index.html'">
+        <div class="card-icon">👨‍💼</div>
+        <h3>Pegawai</h3>
+        <p>Data karyawan, divisi, dan level akses untuk manajemen SDM yang efektif.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='laporan/index.html'">
+        <div class="card-icon">📑</div>
+        <h3>Laporan</h3>
+        <p>Rekap laporan aktivitas gudang dan analisis data untuk insight bisnis.</p>
+      </div>
+
+      <div class="card" onclick="window.location.href='setting.html'">
+        <div class="card-icon">⚙️</div>
+        <h3>Setting</h3>
+        <p>Konfigurasi sistem dan pengguna untuk optimalisasi penggunaan aplikasi.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Analitik</h3>
+        <p>Insight data visual dan grafik untuk monitoring performa operasional gudang.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔔</div>
+        <h3>Notifikasi</h3>
+        <p>Alert dan pemberitahuan penting untuk update sistem dan aktivitas terbaru.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Dashboard Gudang | Dibuat dengan <span class="footer-heart">❤️</span> untuk kebutuhan internal
+  </footer>
+
+  <script>
+    // Add smooth click animation
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousedown', function() {
+        this.style.transform = 'translateY(-4px) scale(0.98)';
+      });
+      
+      card.addEventListener('mouseup', function() {
+        this.style.transform = 'translateY(-8px) scale(1)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Add loading animation
+    window.addEventListener('load', function() {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 100);
+      });
+    });
+  </script>
+</body>
+</html>
